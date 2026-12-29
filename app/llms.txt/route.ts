@@ -95,7 +95,9 @@ loop — and the 200 body holds a pass. Send it back as \`x-crawl-pass\` or
 \`Authorization: Bearer <pass>\` and your ceiling goes up for the day.
 Multi-day: \`${origin}/crawl?days=7\`.
 
-Full machine-readable terms: [${origin}/pricing](${origin}/pricing).
+Full machine-readable terms: [${origin}/pricing](${origin}/pricing) with the
+header \`Accept: application/json\`, or [${origin}/pricing.json](${origin}/pricing.json).
+Without that header /pricing is a page for people, with cookbook prices too.
 /llms.txt, /pricing and /robots.txt stay readable even when you are over your
 allowance, so a refused agent can always find out why and what to do.
 
