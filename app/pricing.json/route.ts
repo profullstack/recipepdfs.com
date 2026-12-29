@@ -5,6 +5,10 @@ import { TIERS, windowMs } from '@/lib/rate-limit';
 /**
  * The tiers, as machine-readable JSON.
  *
+ * Served at /pricing.json, and at /pricing to a client whose Accept header
+ * asks for application/json (the proxy rewrites that request here). A browser
+ * at /pricing gets the page in app/pricing/page.tsx instead.
+ *
  * Open to everyone even when they are over their allowance: an agent that has
  * just been refused has to be able to read what it would cost to not be.
  */
@@ -35,6 +39,8 @@ export async function GET() {
       note: 'Rate headers (x-ratelimit-limit, -remaining, -reset, -tier) are on every response, so you can pace yourself rather than discovering the ceiling by hitting it.',
       contact: 'support@recipepdfs.com',
     },
-    { headers: { 'cache-control': 'public, max-age=300' } },
+    // /pricing answers with a page or with this document depending on Accept,
+    // so a cache must not hand one to a client that asked for the other.
+    { headers: { 'cache-control': 'public, max-age=300', vary: 'accept' } },
   );
 }

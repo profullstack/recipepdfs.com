@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'bun:test';
 import { GET as robots } from '@/app/robots.txt/route';
-import { GET as pricing } from '@/app/pricing/route';
+import { GET as pricing } from '@/app/pricing.json/route';
 import { siteHref, siteUrl } from '@/lib/site-url';
 
 const KEYS = ['SITE_URL', 'NEXT_PUBLIC_SITE_URL', 'APP_URL', 'NEXT_PUBLIC_APP_URL'];

@@ -1,3 +1,4 @@
+import { asksForJson } from "@/lib/accept";
 import { entryTier, gateAtTier, passTokenFrom, tierOfRequest } from "@/lib/crawl-gateway";
 import {
   clientKey,
@@ -46,7 +47,7 @@ export async function proxy(request: NextRequest) {
   const decision = consume(key, tier);
 
   if (decision.allowed) {
-    const response = NextResponse.next();
+    const response = carryOn(request);
     for (const [header, value] of Object.entries(rateHeaders(decision))) {
       response.headers.set(header, value);
     }
@@ -63,6 +64,22 @@ export async function proxy(request: NextRequest) {
     return answer;
   }
 
+  return carryOn(request);
+}
+
+/**
+ * Lets the request through to the app.
+ *
+ * /pricing is a page for people. A client that asks for JSON gets the same
+ * document it always has, which now lives at /pricing.json: the address it
+ * requested does not change, only which route answers it.
+ */
+function carryOn(request: NextRequest): NextResponse {
+  if (request.nextUrl.pathname === "/pricing" && asksForJson(request.headers.get("accept"))) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/pricing.json";
+    return NextResponse.rewrite(url);
+  }
   return NextResponse.next();
 }
 
