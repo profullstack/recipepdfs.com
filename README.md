@@ -55,7 +55,7 @@ mtime and size, so replacing a PDF invalidates its entry).
 | `/api/v1/recipes/{slug}` | One recipe as JSON. Converts on first request. |
 | `/api/v1/recipes/{slug}/markdown` | The same recipe as markdown. |
 | `/api/v1/extract?url=` | Extracts a recipe from any public page carrying schema.org `Recipe` markup. Reads live, stores nothing. |
-| `/api/mcp` | `search_recipes`, `get_recipe`, `extract_recipe` over JSON-RPC. |
+| `/mcp` | `search_recipes`, `get_recipe`, `extract_recipe` over JSON-RPC. |
 
 | `/pricing` | For a browser, the pricing page: what each paid cookbook costs with its buy link, and the tiers. For a client that sends `Accept: application/json` (and not `text/html`), the tiers and how to pay, as JSON. Always readable. |
 | `/pricing.json` | The same JSON at its own address, whatever the `Accept` header. |
