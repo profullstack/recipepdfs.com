@@ -56,7 +56,7 @@ Recipes in the library: ${library.length}
 - [One recipe, markdown](${origin}/api/v1/recipes/{slug}/markdown)
 - [Extract any URL](${origin}/api/v1/extract?url=...): give us a recipe page
   carrying schema.org Recipe markup and we return it structured, live.
-- [MCP](${origin}/api/mcp): the same three operations as tools, for agents
+- [MCP](${origin}/mcp): the same three operations as tools, for agents
   that speak Model Context Protocol.
 
 Recipes are converted from the source PDF the first time somebody asks for
